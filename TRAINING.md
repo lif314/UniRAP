@@ -88,3 +88,14 @@ python -m unirap.eval.eval_vlg outputs/grasp_seen
 ```
 
 For S4 use `visual_ref_graspnet_vlg` with the S4 model. Mask CIoU divides total intersection by total union. Mean mask IoU averages sample IoUs. Grasp accuracy uses the highest-IoU predicted and annotated rectangle pair for each sample and requires IoU above 0.25 and angle difference below 30 degrees. These are image-based metrics.
+
+### Local S2 validation
+
+These results come from the released inference code and the local RAGNet GraspNet validation lists. Run the S2 command above without `--limit 5` for each split, changing both `--split` and the output path. Use the default seed 0 and `--workers 0`. The loader excludes object ID 32 because its mask labels are unavailable. This removes 42 entries from the seen list. All other entries in both lists had their referenced files.
+
+| Split | List entries | Evaluated | Mean mask IoU | Mask CIoU |
+| --- | ---: | ---: | ---: | ---: |
+| `val_seen` | 1,008 | 966 | 70.96% | 64.38% |
+| `val_novel` | 1,018 | 1,018 | 51.57% | 42.10% |
+
+These runs used one RTX 3090 with BF16 and SDPA. They measure mask overlap for S2. Grasp accuracy and video tracking require separate evaluations.

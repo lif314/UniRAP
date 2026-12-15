@@ -25,6 +25,8 @@ python tools/inference_local.py examples/bottle.png \
 
 Each folder contains a full model (about 7.8 GB) including SAM2 and the vision-language backbone. Download only the stages you need. Inference reads local files and checks tensor names, shapes, finite values and tied embeddings. No separate SAM2 download or FlashAttention is required for inference.
 
+To verify downloaded shards on Linux, run `(cd unirap_outputs && sha256sum --check --ignore-missing -) < SHA256SUMS`. This checks the files present. Each complete stage should print two successful checks.
+
 Open `outputs/bottle/overlay_000.png` for the first frame. The overlay draws the first grasp candidate per object. `result.json` contains the response, tensor coverage, boxes and all predicted grasp candidates. `predictions.npz` stores boolean masks ordered by object, frame, height and width. Replace the image path with a video or numbered frame directory and use `--sample_frames` to control sampling.
 
 ## Select a checkpoint
