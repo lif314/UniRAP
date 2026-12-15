@@ -216,3 +216,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+/unirap_outputs
+/outputs/
+/model_zoo/
+/data/
+*.safetensors
+*.pt
+*.bin
+*.log
+/.train-env/
